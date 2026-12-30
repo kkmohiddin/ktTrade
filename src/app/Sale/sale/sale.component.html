@@ -1,0 +1,189 @@
+<section class="sale-page" aria-labelledby="sale-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Trading</p>
+      <h1 id="sale-title">Sales</h1>
+      <p class="page-description">Create and review sales for your company.</p>
+    </div>
+    <details class="create-sale">
+      <summary class="button button-primary">Create Sale</summary>
+      <div class="entry-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Create sale entry</h2>
+            <p>Enter invoice and material pricing details.</p>
+          </div>
+          <span class="step-badge">Entry</span>
+        </div>
+
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Sale number</span>
+            <input type="text" value="SL-2026-004" readonly>
+            <small>Sample number for this UI preview</small>
+          </label>
+          <label class="form-field">
+            <span>Company</span>
+            <input type="text" value="Acme Metals Pvt. Ltd." readonly>
+          </label>
+          <label class="form-field">
+            <span>Invoice number</span>
+            <input type="text" placeholder="Enter invoice number">
+          </label>
+          <label class="form-field">
+            <span>Sale date</span>
+            <input type="date">
+          </label>
+          <label class="form-field">
+            <span>Material name</span>
+            <input type="text" placeholder="Enter material name">
+          </label>
+          <label class="form-field">
+            <span>Quantity (tonnes)</span>
+            <input type="number" min="0" step="0.01" placeholder="0.00">
+          </label>
+          <label class="form-field">
+            <span>Price per tonne (₹)</span>
+            <input type="number" min="0" step="0.01" placeholder="0.00">
+          </label>
+        </div>
+
+        <div class="calculation-card" aria-label="Sale amount summary">
+          <div class="calculation-row"><span>Subtotal</span><strong>₹0.00</strong></div>
+          <div class="calculation-row"><span>GST (18%)</span><strong>₹0.00</strong></div>
+          <div class="calculation-row calculation-total"><span>Total amount</span><strong>₹0.00</strong></div>
+          <p>Static UI preview. Totals are not calculated.</p>
+        </div>
+
+        <div class="panel-actions">
+          <button class="button button-secondary" type="button">Cancel</button>
+          <button class="button button-primary" type="button">Review sale</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <section class="filter-card" aria-label="Sales filters">
+    <label class="company-field" for="sale-company">
+      <span>Company</span>
+      <select id="sale-company" name="company">
+        <option>Acme Metals Pvt. Ltd.</option>
+        <option>Northstar Industries</option>
+        <option>Vertex Trading Co.</option>
+      </select>
+    </label>
+    <button class="button button-secondary" type="button">Add</button>
+  </section>
+
+  <details class="company-card">
+    <summary>
+      <span>
+        <strong>Company and payment details</strong>
+        <small>Selected company: Acme Metals Pvt. Ltd.</small>
+      </span>
+      <span class="summary-chevron" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="company-payment-grid">
+      <section>
+        <h2>Company details</h2>
+        <dl>
+          <div><dt>Company</dt><dd>Acme Metals Pvt. Ltd.</dd></div>
+          <div><dt>GSTIN</dt><dd>Not provided</dd></div>
+          <div><dt>Billing address</dt><dd>Not provided</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Payment gateway</h2>
+        <dl>
+          <div><dt>Provider</dt><dd>Not configured</dd></div>
+          <div><dt>Merchant account</dt><dd>Not configured</dd></div>
+          <div><dt>Connection status</dt><dd class="status-text">Not connected</dd></div>
+        </dl>
+        <p class="preview-note">UI preview only. No payment gateway is connected.</p>
+      </section>
+    </div>
+  </details>
+
+  <section class="orders-card" aria-labelledby="sales-register-title">
+    <div class="table-heading">
+      <div>
+        <h2 id="sales-register-title">Sales register</h2>
+        <p>Recent sales and invoice details</p>
+      </div>
+      <span class="record-count">3 records</span>
+    </div>
+
+    <div class="table-scroll">
+      <table class="sales-table">
+        <thead>
+          <tr>
+            <th scope="col">Sale number</th>
+            <th scope="col">Invoice number</th>
+            <th scope="col">Sale date</th>
+            <th scope="col">Material name</th>
+            <th scope="col" class="numeric">Quantity (tonnes)</th>
+            <th scope="col" class="numeric">Amount per ton</th>
+            <th scope="col" class="numeric">Total + 18% GST</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="sale-number">SL-2026-001</span></td>
+            <td>INV-S-2081</td>
+            <td>12 Dec 2026</td>
+            <td>Portland cement</td>
+            <td class="numeric">12.00</td>
+            <td class="numeric">₹28,500.00</td>
+            <td class="numeric amount-total">₹403,560.00</td>
+            <td>
+              <details class="row-details">
+                <summary class="details-button">Details</summary>
+                <p>Company: Acme Metals Pvt. Ltd.</p>
+                <p>Invoice: INV-S-2081</p>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="sale-number">SL-2026-002</span></td>
+            <td>INV-S-2094</td>
+            <td>14 Dec 2026</td>
+            <td>Reinforcement steel</td>
+            <td class="numeric">8.50</td>
+            <td class="numeric">₹62,000.00</td>
+            <td class="numeric amount-total">₹621,860.00</td>
+            <td>
+              <details class="row-details">
+                <summary class="details-button">Details</summary>
+                <p>Company: Northstar Industries</p>
+                <p>Invoice: INV-S-2094</p>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="sale-number">SL-2026-003</span></td>
+            <td>INV-S-2102</td>
+            <td>16 Dec 2026</td>
+            <td>Washed river sand</td>
+            <td class="numeric">20.00</td>
+            <td class="numeric">₹1,850.00</td>
+            <td class="numeric amount-total">₹43,660.00</td>
+            <td>
+              <details class="row-details">
+                <summary class="details-button">Details</summary>
+                <p>Company: Vertex Trading Co.</p>
+                <p>Invoice: INV-S-2102</p>
+              </details>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span>Showing 1–3 of 3 sales</span>
+      <span>Amounts shown in INR</span>
+    </div>
+  </section>
+</section>
+  

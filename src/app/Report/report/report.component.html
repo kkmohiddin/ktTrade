@@ -1,0 +1,195 @@
+<section class="reports-page" aria-labelledby="reports-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Analytics</p>
+      <h1 id="reports-title">Purchase &amp; Sales Reports</h1>
+      <p class="page-description">Review company transactions for a selected date range.</p>
+    </div>
+    <span class="sample-badge">Sample report data</span>
+  </div>
+
+  <section class="filter-card" aria-labelledby="filter-title">
+    <div class="filter-heading">
+      <div>
+        <h2 id="filter-title">Report filters</h2>
+        <p>Choose a company, transaction type and date range.</p>
+      </div>
+      <span class="filter-icon" aria-hidden="true">⌕</span>
+    </div>
+    <div class="filter-grid">
+      <label>
+        Company
+        <select name="company">
+          <option>All companies</option>
+          <option>Acme Metals Pvt. Ltd.</option>
+          <option>Northstar Industries</option>
+          <option>Vertex Trading Co.</option>
+        </select>
+      </label>
+      <label>
+        Transaction type
+        <select name="transactionType">
+          <option>Purchase &amp; Sales</option>
+          <option>Purchase</option>
+          <option>Sales</option>
+        </select>
+      </label>
+      <label>
+        From date
+        <input type="date" name="fromDate" value="2026-12-01">
+      </label>
+      <label>
+        To date
+        <input type="date" name="toDate" value="2026-12-17">
+      </label>
+      <label>
+        Party
+        <input type="search" name="party" placeholder="Search supplier or customer">
+      </label>
+      <label>
+        Material
+        <input type="search" name="material" placeholder="Search material">
+      </label>
+    </div>
+    <div class="filter-actions">
+      <span class="date-range-note">Showing 1 Dec 2026 – 17 Dec 2026 · All companies</span>
+      <div>
+        <button class="button button-secondary" type="button">Reset</button>
+        <button class="button button-primary" type="button">Apply filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="summary-grid" aria-label="Report totals">
+    <article class="summary-card purchase-summary">
+      <span class="summary-icon" aria-hidden="true">↓</span>
+      <div><p>Total purchases</p><strong>₹10,25,420.00</strong><small>2 purchase invoices</small></div>
+    </article>
+    <article class="summary-card sales-summary">
+      <span class="summary-icon" aria-hidden="true">↑</span>
+      <div><p>Total sales</p><strong>₹4,22,912.00</strong><small>2 sales invoices</small></div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon tax-icon" aria-hidden="true">%</span>
+      <div><p>Purchase GST</p><strong>₹1,56,420.00</strong><small>Input tax</small></div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon tax-icon" aria-hidden="true">%</span>
+      <div><p>Sales GST</p><strong>₹64,512.00</strong><small>Output tax</small></div>
+    </article>
+  </section>
+
+  <section class="report-card" aria-labelledby="register-title">
+    <div class="report-heading">
+      <div>
+        <h2 id="register-title">Purchase and sales register</h2>
+        <p>Transactions matching the selected report filters.</p>
+      </div>
+      <div class="export-actions" aria-label="Report export options">
+        <button class="button button-export" type="button"><span aria-hidden="true">↓</span> Excel</button>
+        <button class="button button-export" type="button"><span aria-hidden="true">↓</span> PDF</button>
+        <button class="button button-export" type="button"><span aria-hidden="true">▤</span> Print</button>
+      </div>
+    </div>
+
+    <div class="table-toolbar">
+      <label class="table-search">
+        <span class="visually-hidden">Search reports</span>
+        <input type="search" placeholder="Search PO, invoice, party or material">
+      </label>
+      <span class="record-count">4 records</span>
+    </div>
+
+    <div class="table-scroll">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Company</th>
+            <th scope="col">Party</th>
+            <th scope="col">PO number</th>
+            <th scope="col">Invoice number</th>
+            <th scope="col">Date</th>
+            <th scope="col">Material</th>
+            <th scope="col" class="numeric">Quantity (t)</th>
+            <th scope="col" class="numeric">Subtotal</th>
+            <th scope="col" class="numeric">GST</th>
+            <th scope="col" class="numeric">Grand total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="type-badge type-purchase">Purchase</span></td>
+            <td>Acme Metals Pvt. Ltd.</td>
+            <td>Northstar Industries</td>
+            <td class="reference">PO-ACM-PUR-2026-001</td>
+            <td>INV-10482</td>
+            <td>12 Dec 2026</td>
+            <td>Portland cement</td>
+            <td class="numeric">12.00</td>
+            <td class="numeric">₹3,42,000.00</td>
+            <td class="numeric">₹61,560.00</td>
+            <td class="numeric amount-total">₹4,03,560.00</td>
+          </tr>
+          <tr>
+            <td><span class="type-badge type-purchase">Purchase</span></td>
+            <td>Acme Metals Pvt. Ltd.</td>
+            <td>Vertex Trading Co.</td>
+            <td class="reference">PO-ACM-PUR-2026-002</td>
+            <td>INV-10516</td>
+            <td>14 Dec 2026</td>
+            <td>Reinforcement steel</td>
+            <td class="numeric">8.50</td>
+            <td class="numeric">₹5,27,000.00</td>
+            <td class="numeric">₹94,860.00</td>
+            <td class="numeric amount-total">₹6,21,860.00</td>
+          </tr>
+          <tr>
+            <td><span class="type-badge type-sales">Sales</span></td>
+            <td>Acme Metals Pvt. Ltd.</td>
+            <td>Northstar Industries</td>
+            <td class="reference">PO-ACM-SAL-2026-003</td>
+            <td>INV-S-2081</td>
+            <td>15 Dec 2026</td>
+            <td>Portland cement</td>
+            <td class="numeric">10.00</td>
+            <td class="numeric">₹3,20,000.00</td>
+            <td class="numeric">₹57,600.00</td>
+            <td class="numeric amount-total">₹3,77,600.00</td>
+          </tr>
+          <tr>
+            <td><span class="type-badge type-sales">Sales</span></td>
+            <td>Northstar Industries</td>
+            <td>Vertex Trading Co.</td>
+            <td class="reference">PO-NSI-SAL-2026-004</td>
+            <td>INV-S-2102</td>
+            <td>16 Dec 2026</td>
+            <td>Washed river sand</td>
+            <td class="numeric">16.00</td>
+            <td class="numeric">₹38,400.00</td>
+            <td class="numeric">₹6,912.00</td>
+            <td class="numeric amount-total">₹45,312.00</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="7" scope="row">Report total</th>
+            <th class="numeric">46.50</th>
+            <th class="numeric">₹12,27,400.00</th>
+            <th class="numeric">₹2,20,932.00</th>
+            <th class="numeric">₹14,48,332.00</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span>Showing 1–4 of 4 records · Amounts shown in INR</span>
+      <div class="pagination">
+        <button class="page-button" type="button" disabled>Previous</button>
+        <span class="current-page">1</span>
+        <button class="page-button" type="button" disabled>Next</button>
+      </div>
+    </div>
+  </section>
+</section>

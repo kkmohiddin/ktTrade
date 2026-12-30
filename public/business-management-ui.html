@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Static purchase and sales management UI preview">
+  <title>KT Trading | Business Management</title>
+  <link rel="stylesheet" href="business-management-ui.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">KT</span><span>Trading</span></a>
+    <div class="topbar-company">
+      <label for="active-company">Company</label>
+      <select id="active-company">
+        <option>Acme Metals Pvt. Ltd.</option>
+        <option>Northstar Industries</option>
+        <option>Vertex Trading Co.</option>
+      </select>
+    </div>
+    <div class="profile">
+      <span class="avatar" aria-hidden="true">U</span>
+      <span class="profile-name">User profile</span>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <p class="nav-caption">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-link" href="#companies"><span class="nav-icon">▣</span>Companies</a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">⇄</span>Transactions</a>
+        <a class="nav-link" href="#reports"><span class="nav-icon">▤</span>Reports</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div><strong>UI preview</strong><small>Sample data only</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="dashboard" class="page-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>Business dashboard</h1>
+            <p class="muted">A summary of purchases, sales, payments and outstanding balances.</p>
+          </div>
+          <div class="date-filter">
+            <label for="dashboard-period">Date range</label>
+            <select id="dashboard-period">
+              <option>This Month</option><option>Today</option><option>This Week</option>
+              <option>This Year</option><option>Custom Date Range</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card"><span>Total purchase amount</span><strong>₹24,86,500</strong><small class="kpi-foot">This month</small></article>
+          <article class="kpi-card"><span>Total sales amount</span><strong>₹32,14,800</strong><small class="kpi-foot">This month</small></article>
+          <article class="kpi-card"><span>Purchase quantity</span><strong>184.50 <em>tonnes</em></strong><small class="kpi-foot">Across 28 orders</small></article>
+          <article class="kpi-card"><span>Sales quantity</span><strong>152.25 <em>tonnes</em></strong><small class="kpi-foot">Across 31 orders</small></article>
+          <article class="kpi-card"><span>Payments made</span><strong>₹18,42,000</strong><small class="kpi-foot">Supplier payments</small></article>
+          <article class="kpi-card"><span>Payments received</span><strong>₹26,18,500</strong><small class="kpi-foot">Customer collections</small></article>
+          <article class="kpi-card"><span>Supplier outstanding</span><strong>₹6,44,500</strong><small class="kpi-foot">Pending / partial</small></article>
+          <article class="kpi-card"><span>Customer outstanding</span><strong>₹5,96,300</strong><small class="kpi-foot">Pending / partial</small></article>
+          <article class="kpi-card"><span>GST paid</span><strong>₹2,14,800</strong><small class="kpi-foot">Input tax</small></article>
+          <article class="kpi-card"><span>GST collected</span><strong>₹2,76,400</strong><small class="kpi-foot">Output tax</small></article>
+          <article class="kpi-card kpi-highlight"><span>Estimated gross profit</span><strong>₹7,28,300</strong><small class="kpi-foot">Sales less purchase cost</small></article>
+        </div>
+
+        <div class="chart-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Monthly purchase vs sales</h2><p class="muted">Amount in INR · sample data</p></div><span class="legend"><i class="legend-purchase"></i>Purchase <i class="legend-sales"></i>Sales</span></div>
+            <div class="bar-chart" role="img" aria-label="Sample monthly purchase and sales comparison chart">
+              <div class="axis-labels"><span>₹35L</span><span>₹25L</span><span>₹15L</span><span>₹5L</span><span>₹0</span></div>
+              <div class="chart-columns">
+                <div class="month-bars"><div class="bar-pair"><i style="height:42%"></i><i style="height:56%"></i></div><span>Jan</span></div>
+                <div class="month-bars"><div class="bar-pair"><i style="height:55%"></i><i style="height:64%"></i></div><span>Feb</span></div>
+                <div class="month-bars"><div class="bar-pair"><i style="height:48%"></i><i style="height:72%"></i></div><span>Mar</span></div>
+                <div class="month-bars"><div class="bar-pair"><i style="height:66%"></i><i style="height:59%"></i></div><span>Apr</span></div>
+                <div class="month-bars"><div class="bar-pair"><i style="height:58%"></i><i style="height:79%"></i></div><span>May</span></div>
+                <div class="month-bars"><div class="bar-pair"><i style="height:72%"></i><i style="height:88%"></i></div><span>Jun</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Payment vs outstanding</h2><p class="muted">Current period · sample data</p></div></div>
+            <div class="comparison-list">
+              <div><span>Supplier payments</span><div class="track"><i class="track-blue" style="width:72%"></i></div><b>72%</b></div>
+              <div><span>Supplier outstanding</span><div class="track"><i class="track-amber" style="width:28%"></i></div><b>28%</b></div>
+              <div><span>Customer collections</span><div class="track"><i class="track-green" style="width:81%"></i></div><b>81%</b></div>
+              <div><span>Customer outstanding</span><div class="track"><i class="track-rose" style="width:19%"></i></div><b>19%</b></div>
+            </div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Material-wise purchase and sales</h2><p class="muted">Quantity in tonnes · sample data</p></div></div>
+            <div class="material-bars">
+              <div><span>Cement</span><i><b style="width:76%"></b></i><small>Purchase 120 · Sales 96</small></div>
+              <div><span>Steel</span><i><b style="width:58%"></b></i><small>Purchase 82 · Sales 66</small></div>
+              <div><span>River sand</span><i><b style="width:43%"></b></i><small>Purchase 64 · Sales 48</small></div>
+              <div><span>Aggregate</span><i><b style="width:31%"></b></i><small>Purchase 46 · Sales 35</small></div>
+            </div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Monthly business performance</h2><p class="muted">Estimated gross margin · sample data</p></div></div>
+            <div class="performance-list">
+              <div><span>Purchase value</span><strong>₹24.86L</strong></div>
+              <div><span>Sales value</span><strong>₹32.14L</strong></div>
+              <div><span>Payments / collections</span><strong>₹44.60L</strong></div>
+              <div class="performance-total"><span>Estimated gross profit</span><strong>₹7.28L</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="companies" class="page-section company-management" aria-labelledby="companies-title">
+        <div class="section-heading company-page-heading">
+          <div>
+            <p class="eyebrow">MASTER DATA</p>
+            <h1 id="companies-title">Companies</h1>
+            <p class="muted">Manage the registered businesses connected to your workspace.</p>
+          </div>
+          <button class="button button-primary company-add-button" id="add-company-button" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+            Add company
+          </button>
+        </div>
+
+        <div class="company-metrics" aria-label="Company overview">
+          <article class="company-metric">
+            <span class="metric-icon metric-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13M2 20h20M8 9h2m4 0h2m-8 4h2m4 0h2m-6 7v-4h4v4" /></svg>
+            </span>
+            <span class="metric-copy"><span>Total companies</span><strong id="total-companies">—</strong></span>
+          </article>
+          <article class="company-metric">
+            <span class="metric-icon metric-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+            </span>
+            <span class="metric-copy"><span>With contact details</span><strong id="companies-with-contact">—</strong></span>
+          </article>
+          <article class="company-metric">
+            <span class="metric-icon metric-icon-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8m-8 4h8m-8 3h5" /></svg>
+            </span>
+            <span class="metric-copy"><span>With CIN on file</span><strong id="companies-with-cin">—</strong></span>
+          </article>
+        </div>
+
+        <section class="panel company-list-panel" aria-labelledby="company-list-title">
+          <div class="company-list-heading">
+            <div>
+              <h2 id="company-list-title">Company directory</h2>
+              <p>Search and manage your registered companies.</p>
+            </div>
+            <span class="company-record-count" id="company-record-count" aria-live="polite">— companies</span>
+          </div>
+
+          <div class="company-toolbar" id="company-toolbar">
+            <label class="company-search" for="company-search">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
+              <input id="company-search" type="search" autocomplete="off" placeholder="Search company, CIN or contact" aria-describedby="search-hint">
+              <span class="visually-hidden" id="search-hint">Results update as you type.</span>
+            </label>
+            <button class="button button-secondary company-filter-button" id="clear-search-button" type="button">
+              Clear search
+            </button>
+          </div>
+
+          <div class="company-table-scroll">
+            <table class="company-table">
+              <caption class="visually-hidden">Registered company records</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="company-serial">Sl. No.</th>
+                  <th scope="col">Company name</th>
+                  <th scope="col">CIN</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Contact number</th>
+                  <th scope="col">Address</th>
+                  <th scope="col" class="company-actions-heading">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="company-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="company-empty-state" id="company-empty-state" hidden>
+            <span class="empty-state-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M8 39V14l16-8 16 8v25M5 39h38M17 18h3m8 0h3m-14 8h3m8 0h3m-10 13v-8h8v8" /></svg>
+            </span>
+            <h3 id="empty-state-title">No companies yet</h3>
+            <p id="empty-state-message">Add your first company to keep business details in one place.</p>
+            <button class="button button-primary" id="empty-state-add-button" type="button">Add your first company</button>
+          </div>
+
+          <div class="company-pagination" id="company-pagination">
+            <span class="pagination-summary" id="pagination-summary" aria-live="polite">Showing 0 companies</span>
+            <nav class="pagination-controls" aria-label="Company list pages">
+              <button class="pagination-button" id="previous-page-button" type="button" aria-label="Previous page">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6" /></svg>
+              </button>
+              <span class="pagination-current" id="pagination-current" aria-current="page">1</span>
+              <button class="pagination-button" id="next-page-button" type="button" aria-label="Next page">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" /></svg>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <section class="panel company-form-panel" id="company-form-panel" aria-labelledby="company-form-title" hidden>
+          <div class="company-form-heading">
+            <div>
+              <p class="eyebrow" id="company-form-eyebrow">NEW RECORD</p>
+              <h2 id="company-form-title">Add a company</h2>
+              <p class="muted">Enter the registered business details below.</p>
+            </div>
+            <button class="icon-button" id="close-company-form-button" type="button" aria-label="Close company form">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+            </button>
+          </div>
+
+          <form id="company-form" novalidate>
+            <div class="company-form-section">
+              <h3>Company information</h3>
+              <p>Fields marked <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+              <div class="company-form-grid">
+                <label class="company-field company-field-wide" for="company-name">
+                  <span>Company name <span class="required-mark" aria-hidden="true">*</span></span>
+                  <input id="company-name" name="name" type="text" required maxlength="120" placeholder="e.g. Acme Metals Private Limited" aria-describedby="company-name-error">
+                  <small class="field-error" id="company-name-error" hidden>Enter a company name.</small>
+                </label>
+                <label class="company-field" for="company-cin">
+                  <span>CIN</span>
+                  <input id="company-cin" name="cin" type="text" maxlength="21" placeholder="e.g. U27100MH2010PTC123456">
+                </label>
+                <label class="company-field" for="company-email">
+                  <span>Email address</span>
+                  <input id="company-email" name="email" type="email" maxlength="254" placeholder="name@company.com" aria-describedby="company-email-error">
+                  <small class="field-error" id="company-email-error" hidden>Enter a valid email address.</small>
+                </label>
+                <label class="company-field" for="company-phone">
+                  <span>Contact number</span>
+                  <input id="company-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210">
+                </label>
+              </div>
+            </div>
+
+            <div class="company-form-section company-address-section">
+              <h3>Registered address</h3>
+              <p>Provide the company's complete registered address.</p>
+              <div class="company-form-grid">
+                <label class="company-field company-field-wide" for="address-line-1">
+                  <span>Address line 1</span>
+                  <input id="address-line-1" name="addressLine1" type="text" maxlength="150" autocomplete="address-line1" placeholder="Street address, building, or area">
+                </label>
+                <label class="company-field company-field-wide" for="address-line-2">
+                  <span>Address line 2 <span class="optional-label">Optional</span></span>
+                  <input id="address-line-2" name="addressLine2" type="text" maxlength="150" autocomplete="address-line2" placeholder="Apartment, suite, landmark">
+                </label>
+                <label class="company-field" for="company-city">
+                  <span>City</span>
+                  <input id="company-city" name="city" type="text" maxlength="80" autocomplete="address-level2" placeholder="City">
+                </label>
+                <label class="company-field" for="company-state">
+                  <span>State</span>
+                  <input id="company-state" name="state" type="text" maxlength="80" autocomplete="address-level1" placeholder="State or province">
+                </label>
+                <label class="company-field" for="company-country">
+                  <span>Country</span>
+                  <input id="company-country" name="country" type="text" maxlength="80" autocomplete="country-name" placeholder="Country">
+                </label>
+                <label class="company-field" for="company-postal-code">
+                  <span>PIN code</span>
+                  <input id="company-postal-code" name="postalCode" type="text" inputmode="numeric" maxlength="12" autocomplete="postal-code" placeholder="Postal code">
+                </label>
+              </div>
+            </div>
+
+            <div class="company-form-actions">
+              <button class="button button-secondary" id="cancel-company-form-button" type="button">Cancel</button>
+              <button class="button button-primary" id="save-company-button" type="submit">Save company</button>
+            </div>
+          </form>
+        </section>
+
+        <dialog class="company-dialog" id="company-details-dialog" aria-labelledby="company-details-title">
+          <div class="dialog-heading">
+            <div>
+              <p class="eyebrow">COMPANY PROFILE</p>
+              <h2 id="company-details-title">Company details</h2>
+            </div>
+            <button class="icon-button" type="button" data-close-dialog aria-label="Close company details">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+            </button>
+          </div>
+          <div class="company-detail-content" id="company-detail-content"></div>
+          <div class="dialog-actions">
+            <button class="button button-secondary" type="button" data-close-dialog>Close</button>
+            <button class="button button-primary" id="edit-from-details-button" type="button">Edit company</button>
+          </div>
+        </dialog>
+
+        <dialog class="company-dialog delete-dialog" id="delete-company-dialog" aria-labelledby="delete-dialog-title">
+          <span class="delete-warning-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 8v5m0 4h.01M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
+          </span>
+          <h2 id="delete-dialog-title">Delete company?</h2>
+          <p>Are you sure you want to delete this company?</p>
+          <div class="dialog-actions">
+            <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+            <button class="button button-danger" id="confirm-delete-button" type="button">Confirm Delete</button>
+          </div>
+        </dialog>
+
+        <div class="company-toast" id="company-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" /></svg>
+          <span id="company-toast-message"></span>
+        </div>
+      </section>
+
+      <section id="transactions" class="page-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">PURCHASE &amp; SALES</p><h1>Transaction entry</h1><p class="muted">Use one common screen for purchase and sales orders.</p></div>
+          <span class="sample-badge">Static UI preview</span>
+        </div>
+        <div class="panel transaction-panel">
+          <div class="panel-heading"><div><h2>New transaction</h2><p class="muted">Required fields are marked with an asterisk.</p></div></div>
+          <div class="field-grid">
+            <label>Company name *<select><option>Acme Metals Pvt. Ltd.</option><option>Northstar Industries</option><option>Vertex Trading Co.</option></select></label>
+            <label>Transaction type *<select><option>Purchase</option><option>Sales</option></select></label>
+            <label>PO number<input value="Generated automatically" readonly></label>
+            <label>PO date *<input type="date"></label>
+            <label>Invoice number<input placeholder="Invoice number"></label>
+            <label>Invoice date<input type="date"></label>
+            <label>Party name *<input placeholder="Supplier or customer"></label>
+            <label>Payment status<select><option>Pending</option><option>Partial</option><option>Paid</option></select></label>
+          </div>
+
+          <div class="subsection-heading"><h3>Material lines</h3><button class="button button-secondary button-small" type="button">+ Add material</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Material name</th><th>Quantity (tonnes)</th><th>Amount per ton</th><th>GST %</th><th>Subtotal</th><th>GST amount</th><th>Grand total</th></tr></thead><tbody>
+            <tr><td><input placeholder="Material name"></td><td><input type="number" placeholder="0.000"></td><td><input type="number" placeholder="0.00"></td><td><input type="number" value="18"></td><td>₹0.00</td><td>₹0.00</td><td>₹0.00</td></tr>
+          </tbody></table></div>
+          <p class="form-hint">Subtotal, GST and grand total are layout examples; this static preview does not calculate values.</p>
+
+          <div class="subsection-heading"><h3>Payment entries</h3><button class="button button-secondary button-small" type="button">+ Add payment</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Payment date</th><th>Amount</th><th>Method</th><th>Reference</th><th>Remarks</th></tr></thead><tbody>
+            <tr><td><input type="date"></td><td><input type="number" placeholder="0.00"></td><td><select><option>Select method</option><option>Bank transfer</option><option>Cash</option><option>Cheque</option></select></td><td><input placeholder="Reference number"></td><td><input placeholder="Remarks"></td></tr>
+          </tbody></table></div>
+          <div class="field-grid transport-grid">
+            <label>Vehicle number<input placeholder="Vehicle number"></label>
+            <label>Transporter<input placeholder="Transporter name"></label>
+            <label>Freight<input type="number" placeholder="0.00"></label>
+            <label>Remarks<input placeholder="Additional remarks"></label>
+          </div>
+          <div class="panel-actions"><button class="button button-secondary" type="button">Cancel</button><button class="button button-primary" type="button">Save transaction</button></div>
+        </div>
+        <div class="panel table-panel">
+          <div class="panel-heading"><div><h2>Recent transactions</h2><p class="muted">Sample register · company and date scoped</p></div><button class="button button-secondary" type="button">Filters</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Type</th><th>PO number</th><th>Invoice</th><th>Party</th><th>Date</th><th>Grand total</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody>
+            <tr><td><span class="type-purchase">Purchase</span></td><td>PO-ACM-PUR-2026-001</td><td>INV-10482</td><td>Northstar Industries</td><td>12 Dec 2026</td><td>₹4,03,560</td><td>₹2,00,000</td><td>₹2,03,560</td><td><span class="status-partial">Partial</span></td></tr>
+            <tr><td><span class="type-sales">Sales</span></td><td>PO-ACM-SAL-2026-003</td><td>INV-S-2102</td><td>Vertex Trading Co.</td><td>16 Dec 2026</td><td>₹43,660</td><td>₹43,660</td><td>₹0</td><td><span class="status-paid">Paid</span></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section id="reports" class="page-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">ANALYTICS</p><h1>Reports</h1><p class="muted">Choose a report and refine it with company, date and transaction filters.</p></div>
+          <span class="sample-badge">38 report definitions</span>
+        </div>
+        <div class="panel report-filters">
+          <div class="panel-heading"><div><h2>Report filters</h2><p class="muted">Filters apply to the selected report.</p></div></div>
+          <div class="filter-grid">
+            <label>Company<select><option>All companies</option><option>Acme Metals Pvt. Ltd.</option></select></label>
+            <label>From date<input type="date"></label>
+            <label>To date<input type="date"></label>
+            <label>Party<input placeholder="Supplier or customer"></label>
+            <label>PO number<input placeholder="PO number"></label>
+            <label>Invoice number<input placeholder="Invoice number"></label>
+            <label>Material<input placeholder="Material name"></label>
+          </div>
+          <div class="panel-actions"><button class="button button-secondary" type="button">Clear filters</button><button class="button button-primary" type="button">Apply filters</button></div>
+        </div>
+
+        <div class="report-groups">
+          <article class="panel report-group"><h2>Purchase reports</h2><ol>
+            <li>Purchase Summary Report</li><li>Purchase Register</li><li>Purchase Order Report</li><li>Purchase Invoice Report</li>
+            <li>Supplier-wise Purchase Report</li><li>Material-wise Purchase Report</li><li>Monthly Purchase Report</li><li>GST Purchase Report</li>
+            <li>Purchase Payment Report</li><li>Supplier Outstanding Report</li><li>Partial Payment History</li><li>Purchase Transport Report</li>
+          </ol></article>
+          <article class="panel report-group"><h2>Sales reports</h2><ol>
+            <li>Sales Summary Report</li><li>Sales Register</li><li>Sales Order Report</li><li>Sales Invoice Report</li>
+            <li>Customer-wise Sales Report</li><li>Material-wise Sales Report</li><li>Monthly Sales Report</li><li>GST Sales Report</li>
+            <li>Sales Collection Report</li><li>Customer Outstanding Report</li><li>Partial Collection History</li><li>Sales Transport Report</li>
+          </ol></article>
+          <article class="panel report-group report-group-wide"><h2>Business and financial reports</h2><ol>
+            <li>Purchase vs Sales Comparison Report</li><li>Monthly Purchase vs Sales Report</li><li>Total Purchase Amount</li><li>Total Sales Amount</li>
+            <li>Total GST Collected</li><li>Total GST Paid</li><li>Total Payments Made</li><li>Total Payments Received</li>
+            <li>Pending Supplier Payments</li><li>Pending Customer Collections</li><li>Material Quantity Purchased vs Sold</li>
+            <li>Material-wise Profit/Loss Report</li><li>Company-wise Business Summary</li><li>Overall Business Performance Report</li>
+          </ol></article>
+        </div>
+
+        <div id="report-results" class="panel table-panel">
+          <div class="panel-heading"><div><h2>Report preview</h2><p class="muted">Sample rows · totals shown for illustration</p></div>
+            <div class="export-actions"><button class="button button-secondary button-small" type="button">Excel</button><button class="button button-secondary button-small" type="button">PDF</button><button class="button button-secondary button-small" type="button">Print</button></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Company</th><th>Party</th><th>PO number</th><th>Invoice</th><th>Date</th><th>Material</th><th>Quantity</th><th>Subtotal</th><th>GST</th><th>Total</th></tr></thead><tbody>
+            <tr><td>Acme Metals Pvt. Ltd.</td><td>Northstar Industries</td><td>PO-ACM-PUR-2026-001</td><td>INV-10482</td><td>12 Dec 2026</td><td>Portland cement</td><td>12.00 t</td><td>₹3,42,000</td><td>₹61,560</td><td>₹4,03,560</td></tr>
+            <tr><td colspan="7" class="total-label">Report total</td><td>₹3,42,000</td><td>₹61,560</td><td>₹4,03,560</td></tr>
+          </tbody></table></div>
+          <div class="table-footer"><span>Showing 1–1 of 1</span><div><button class="button button-secondary button-small" type="button">Previous</button><button class="button button-secondary button-small" type="button">Next</button></div></div>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>KT Trading · Business Management UI</span><span>Static preview · sample data only</span></footer>
+    </main>
+  </div>
+  <script src="company-management-ui.js"></script>
+</body>
+</html>

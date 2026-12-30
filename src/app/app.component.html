@@ -1,0 +1,52 @@
+<div class="master-page">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KT Trading home">KT Trading</a>
+
+    <div class="account">
+      <span class="account-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="presentation">
+          <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+        </svg>
+      </span>
+      <div class="account-details">
+        <span class="account-name">Md Munaf</span>
+        <a class="logout-button" href="/login">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Main navigation">
+      <nav class="side-navigation">
+        <a
+          class="navigation-link"
+          routerLink="/purchase"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+        >Purchase</a>
+        <a
+          class="navigation-link"
+          routerLink="/sale"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >Sale</a>
+        <a
+          class="navigation-link"
+          routerLink="/report"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >Report</a>
+      </nav>
+    </aside>
+
+    <main class="content" aria-label="Page content">
+      <router-outlet />
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-brand">KT Trading</span>
+    <span class="footer-status"><span class="status-dot"></span> Trading workspace</span>
+  </footer>
+</div>
