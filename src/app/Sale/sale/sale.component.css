@@ -1,0 +1,519 @@
+.sale-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-right: 6px;
+  overflow: auto;
+  color: #233252;
+  scrollbar-color: #bac8d9 transparent;
+  scrollbar-width: thin;
+}
+
+.page-heading,
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-heading {
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #52729a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #173a63;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-description,
+.table-heading p {
+  margin: 6px 0 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.button:focus-visible,
+.company-field select:focus-visible,
+.form-field input:focus-visible,
+.details-button:focus-visible,
+.company-card summary:focus-visible {
+  outline: 3px solid rgb(67 119 190 / 30%);
+  outline-offset: 2px;
+}
+
+.button-primary {
+  color: #fff;
+  background: #1d4e7a;
+  box-shadow: 0 2px 5px rgb(23 58 99 / 16%);
+}
+
+.button-primary:hover {
+  background: #153d64;
+}
+
+.button-secondary {
+  color: #234e77;
+  background: #fff;
+  border-color: #cdd8e5;
+}
+
+.button-secondary:hover {
+  background: #f5f8fc;
+}
+
+.create-sale {
+  position: relative;
+  margin-left: auto;
+}
+
+.create-sale > summary {
+  list-style: none;
+}
+
+.create-sale > summary::-webkit-details-marker,
+.company-card > summary::-webkit-details-marker,
+.row-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.create-sale[open] {
+  flex: 1 0 100%;
+}
+
+.entry-panel,
+.filter-card,
+.company-card,
+.orders-card {
+  background: #fff;
+  border: 1px solid #e1e7ef;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgb(24 48 78 / 4%);
+}
+
+.entry-panel {
+  margin-top: 12px;
+  padding: 20px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  color: #233b5b;
+  font-size: 17px;
+}
+
+.panel-heading p {
+  margin: 5px 0 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+.step-badge,
+.record-count {
+  padding: 5px 10px;
+  color: #385b80;
+  background: #edf3f9;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  color: #46566d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-field input,
+.company-field select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  color: #293a52;
+  background: #fff;
+  border: 1px solid #cdd6e2;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.form-field input[readonly] {
+  color: #53677f;
+  background: #f5f7fa;
+}
+
+.form-field small {
+  margin-top: -3px;
+  color: #8491a2;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.calculation-card {
+  width: min(100%, 400px);
+  margin: 18px 0 0 auto;
+  padding: 8px 15px;
+  background: #f6f8fb;
+  border: 1px solid #e7ecf2;
+  border-radius: 7px;
+}
+
+.calculation-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 7px 0;
+  color: #68778b;
+  font-size: 13px;
+}
+
+.calculation-row strong {
+  color: #344a63;
+}
+
+.calculation-total {
+  padding-top: 10px;
+  color: #233b5b;
+  border-top: 1px solid #dfe6ef;
+  font-weight: 700;
+}
+
+.calculation-total strong {
+  color: #173a63;
+  font-size: 15px;
+}
+
+.calculation-card > p,
+.preview-note {
+  margin: 7px 0 0;
+  color: #7a8798;
+  font-size: 11px;
+}
+
+.panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.filter-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px;
+}
+
+.company-field {
+  display: flex;
+  flex: 0 1 360px;
+  flex-direction: column;
+  gap: 7px;
+  color: #46566d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.company-field select {
+  padding-right: 34px;
+}
+
+.company-card {
+  overflow: hidden;
+}
+
+.company-card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.company-card > summary strong,
+.company-card > summary small {
+  display: block;
+}
+
+.company-card > summary strong {
+  color: #233b5b;
+  font-size: 14px;
+}
+
+.company-card > summary small {
+  margin-top: 4px;
+  color: #718096;
+  font-size: 12px;
+}
+
+.summary-chevron {
+  color: #52729a;
+  font-size: 20px;
+  transition: transform 140ms ease;
+}
+
+.company-card[open] .summary-chevron {
+  transform: rotate(180deg);
+}
+
+.company-payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 0 18px 16px;
+  border-top: 1px solid #edf0f4;
+}
+
+.company-payment-grid h2 {
+  margin: 14px 0 7px;
+  color: #344a63;
+  font-size: 13px;
+}
+
+.company-payment-grid dl {
+  margin: 0;
+}
+
+.company-payment-grid dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f2f5;
+  font-size: 12px;
+}
+
+.company-payment-grid dt {
+  color: #758398;
+}
+
+.company-payment-grid dd {
+  margin: 0;
+  color: #344a63;
+  font-weight: 600;
+  text-align: right;
+}
+
+.status-text {
+  color: #8b6532 !important;
+}
+
+.orders-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.table-heading {
+  padding: 17px 20px;
+}
+
+.table-heading h2 {
+  margin: 0;
+  color: #233b5b;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.table-heading p {
+  font-size: 13px;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sales-table th {
+  padding: 12px 15px;
+  color: #5e6f84;
+  background: #f5f7fa;
+  border-top: 1px solid #e8edf3;
+  border-bottom: 1px solid #e1e7ef;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.sales-table td {
+  padding: 13px 15px;
+  color: #46566d;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 13px;
+}
+
+.sales-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sales-table tbody tr:hover {
+  background: #fafbfd;
+}
+
+.sales-table .numeric {
+  text-align: right;
+}
+
+.sale-number {
+  color: #1d4e7a;
+  font-weight: 700;
+}
+
+.amount-total {
+  color: #263d5a !important;
+  font-weight: 650;
+}
+
+.row-details {
+  position: relative;
+}
+
+.details-button {
+  display: inline-block;
+  padding: 6px 10px;
+  color: #1d4e7a;
+  background: #fff;
+  border: 1px solid #cbd8e6;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.details-button::-webkit-details-marker {
+  display: none;
+}
+
+.details-button:hover {
+  background: #f0f5fa;
+}
+
+.row-details[open] p {
+  position: relative;
+  z-index: 1;
+  margin: 5px 0;
+  padding: 5px 8px;
+  color: #46566d;
+  background: #fff;
+  border: 1px solid #e1e7ef;
+  font-size: 11px;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #79879a;
+  background: #fbfcfd;
+  border-top: 1px solid #e8edf3;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .sale-page {
+    gap: 13px;
+  }
+
+  .create-sale {
+    margin-left: 0;
+  }
+
+  .create-sale[open] {
+    flex-basis: 100%;
+  }
+
+  .entry-panel {
+    padding: 14px;
+  }
+
+  .form-grid,
+  .company-payment-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .filter-card {
+    align-items: stretch;
+  }
+
+  .company-field {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sales-table {
+    min-width: 1040px;
+  }
+
+  .table-heading {
+    padding: 14px;
+  }
+
+  .table-footer {
+    padding: 11px 14px;
+    font-size: 11px;
+  }
+}
